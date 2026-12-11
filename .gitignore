@@ -1,0 +1,42 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+!env-example
+*.pem
+*.key
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python / Django / uv / pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.sqlite3
+apps/drf-todo/staticfiles/
+apps/drf-todo/media/
+
+# PHP / Laravel / Composer / Node
+vendor/
+node_modules/
+apps/laravel-todo/bootstrap/cache/*.php
+!apps/laravel-todo/bootstrap/cache/.gitkeep
+apps/laravel-todo/public/hot
+apps/laravel-todo/public/storage
+apps/laravel-todo/storage/*.key
+apps/laravel-todo/storage/logs/*.log
+apps/laravel-todo/.phpunit.result.cache
+
+# Estado temporário: mantenha versionado para continuidade pedagógica entre sessões.
+# .ai/state/
