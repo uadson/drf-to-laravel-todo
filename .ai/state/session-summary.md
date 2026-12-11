@@ -2,28 +2,29 @@
 
 ## Objetivo
 
-Executar a Etapa 2 do projeto `drf-to-laravel-todo`: especificar a funcionalidade `FEAT-001`, harmonizar o contrato REST entre DRF e Laravel e registrar as decisões arquiteturais em ADRs.
+Executar a Etapa 3 (`TASK-001` a `TASK-003`): montar infraestrutura Docker/manutenção em `/infra` e realizar o bootstrap de `apps/drf-todo` e `apps/laravel-todo` com `/api/v1/health` em TDD.
 
 ## Alterações realizadas
 
-- Criados os artefatos completos em `specs/features/001-todo-app/` (`spec.md`, `api-contract.md`, `plan.md`, `tasks.md`, `verification.md`).
-- Criados `ADR-001` a `ADR-004` e índice em `docs/architecture/decisions/`.
-- Atualizados `AGENTS.md`, `docs/pedagogia/README.md`, `.ai/context/project-context.md` e `.ai/state/`.
+- Criado `/infra/docker/` (`docker-compose.yml`, `Dockerfile`, `Dockerfile.laravel`, `env-example`, `postgres/init-databases.sh`) e `/infra/maintenance/` (`docker-cleanup.*`, `readme.md`).
+- Inicializado `apps/drf-todo` com `uv`, Django 5.2, DRF 3.18, `CustomUser` e endpoint `/api/v1/health`.
+- Inicializado `apps/laravel-todo` com Laravel 13, Sanctum 4.5, `withoutWrapping()`, `phpunit.xml` apontando para `laravel_todo_test` e endpoint `/api/v1/health`.
+- Atualizados `AGENTS.md`, `README.md`, `docs/engineering/development-setup.md`, `docs/architecture/overview.md`, `docs/pedagogia/README.md`, `tasks.md`, `verification.md` e `.ai/state/`.
 
 ## Decisões tomadas
 
-- Rotas `/api/v1/*` sem trailing slash; `Authorization: Bearer <token>`; login por `email`.
-- Objeto único sem wrapper `data`; paginação `{items, meta}`; erros de validação em HTTP `422` `{message, errors}`; isolamento anti-IDOR retornando `404`.
-- Ordenação de `priority` via `Case/When` semântico (`low < medium < high`).
+- Uso das portas `8100` (DRF), `8101` (Laravel) e `5433` (PostgreSQL) no host e `name: drf-to-laravel-todo` no `docker-compose.yml` para evitar colisão com projetos existentes no host.
 
 ## Verificações executadas
 
-- `python3 scripts/validate.py` e checagem de placeholders `TODO` nos artefatos da Etapa 2.
+- `python3 scripts/validate.py` (`VALIDAÇÃO: OK`)
+- `pytest` (`1 passed`), `ruff check .` (`All checks passed!`), `php artisan test` (`3 passed, 4 assertions`)
+- `curl` em `http://127.0.0.1:8100/api/v1/health` e `http://127.0.0.1:8101/api/v1/health` (ambos HTTP `200`).
 
 ## Problemas/pendências
 
-- Nenhum problema técnico; aguardando aprovação do usuário para iniciar a Etapa 3 (Docker e bootstrap das duas aplicações).
+- Nenhum erro em aberto; aguardando aprovação do usuário para iniciar a Etapa 4.
 
 ## Próxima ação recomendada
 
-Solicitar aprovação do usuário para iniciar a Etapa 3 (`TASK-001` a `TASK-003`).
+Solicitar aprovação do usuário para iniciar a Etapa 4 (`TASK-004` a `TASK-007`).

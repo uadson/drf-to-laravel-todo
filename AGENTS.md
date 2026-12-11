@@ -43,19 +43,19 @@ Não leia todo o repositório indiscriminadamente.
 - **Fluxo Git:** trabalhar em branch específica da etapa/funcionalidade, realizar commits coesos, mesclar na `main` e criar tag semântica versionada após validação.
 - **Não declarar concluído sem verificação:** executar `python3 scripts/validate.py` e as suítes de testes aplicáveis antes de encerrar qualquer etapa.
 
-## Estrutura atual do monorepo (Etapa 2)
+## Estrutura atual do monorepo (Etapa 3)
 
 | Caminho | Responsabilidade | Estado |
 |---|---|---|
 | `.ai/` | Governança, contexto, glossário, agentes, skills, workflows, templates e estado | Ativo (Etapa 1+) |
-| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`docs/architecture/decisions/ADR-001..004`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 2) |
-| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 2) |
+| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`ADR-001..004`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 3) |
+| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 3) |
 | `changes/` | Propostas de mudança e arquivo histórico | Preparado |
 | `scripts/validate.py` | Validação estrutural dos artefatos SDD | Ativo (Etapa 1+) |
-| `apps/drf-todo/` | Aplicação backend + templates Django REST Framework (porta prevista `8000`) | Reservado (Etapa 3+) |
-| `apps/laravel-todo/` | Aplicação backend + Blade Laravel (porta prevista `8001`) | Reservado (Etapa 3+) |
-| `infra/docker/` | `docker-compose.yml`, `Dockerfile`s e `env-example` | Reservado (Etapa 3+) |
-| `infra/maintenance/` | Scripts e units `systemd` de limpeza Docker (`docker-cleanup.*`) | Reservado (Etapa 3+) |
+| `apps/drf-todo/` | Aplicação Django + DRF (`uv`, `CustomUser`, `/api/v1/health`, `pytest` + `ruff`) na porta `8100` | Ativo (Etapa 3) |
+| `apps/laravel-todo/` | Aplicação Laravel 13 + Sanctum (`/api/v1/health`, `PHPUnit`) na porta `8101` | Ativo (Etapa 3) |
+| `infra/docker/` | `docker-compose.yml` (`postgres`, `drf-todo`, `laravel-todo`), `Dockerfile`, `Dockerfile.laravel`, `env-example` e `postgres/init-databases.sh` | Ativo (Etapa 3) |
+| `infra/maintenance/` | `docker-cleanup.sh`, `docker-cleanup.service`, `docker-cleanup.timer` e `readme.md` | Ativo (Etapa 3) |
 
 ## Agentes e skills
 

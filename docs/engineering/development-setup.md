@@ -10,11 +10,14 @@ Verificados no ambiente host:
 
 > **Observação importante:** `php` e `composer` **não** precisam estar instalados no sistema operacional host. A partir da Etapa 3, toda execução PHP/Laravel (`composer`, `php artisan`, `phpunit`) ocorrerá dentro do container definido em `/infra/docker/docker-compose.yml`.
 
-## Instalação e inicialização (previsto a partir da Etapa 3)
+## Instalação e inicialização
 
-1. Copiar `infra/docker/env-example` para `infra/docker/.env` e preencher valores locais de desenvolvimento.
-2. Subir os serviços com Docker Compose (`postgres`, `drf-todo`, `laravel-todo`).
-3. Para o projeto Python local com `uv`: executar `uv sync` em `apps/drf-todo`.
+1. Copiar `infra/docker/env-example` para `infra/docker/.env` (já configurado com portas `8100`, `8101` e `5433` para evitar conflito com portas padrão `8000`/`5432`).
+2. Subir os serviços com Docker Compose:
+   ```bash
+   docker compose -f infra/docker/docker-compose.yml up -d --build
+   ```
+3. Para desenvolvimento Python local fora do container com `uv`: executar `uv sync` em `apps/drf-todo`.
 
 ## Configuração e variáveis de ambiente
 
@@ -26,14 +29,23 @@ Nunca armazene segredos reais no repositório. As seguintes variáveis serão do
 
 ## Executar localmente
 
-- Aplicação DRF prevista em: `http://localhost:8000`
-- Aplicação Laravel prevista em: `http://localhost:8001`
+- Aplicação DRF: `http://localhost:8100` (health: `http://localhost:8100/api/v1/health`)
+- Aplicação Laravel: `http://localhost:8101` (health: `http://localhost:8101/api/v1/health`)
+- PostgreSQL 16 exposto no host em: `127.0.0.1:5433` (bancos `drf_todo`, `laravel_todo`, `laravel_todo_test`)
 
 ## Testes e verificações
 
-- **Validação estrutural SDD (já disponível na Etapa 1):**
+- **Validação estrutural SDD:**
   ```bash
   python3 scripts/validate.py
   ```
-- **Testes Python (a partir da Etapa 3/4):** `uv run pytest` dentro de `apps/drf-todo`.
-- **Testes Laravel (a partir da Etapa 3/4):** `docker compose -f infra/docker/docker-compose.yml exec laravel-todo php artisan test`.
+- **Testes e lint Python (DRF):**
+  ```bash
+  cd apps/drf-todo && uv run pytest && uv run ruff check .
+  # ou dentro do container:
+  docker compose -f infra/docker/docker-compose.yml exec -T drf-todo pytest
+  ```
+- **Testes PHP (Laravel via Docker):**
+  ```bash
+  docker compose -f infra/docker/docker-compose.yml exec -T laravel-todo php artisan test
+  ```

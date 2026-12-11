@@ -1,0 +1,10 @@
+[Unit]
+Description=Limpeza periódica segura de recursos Docker não utilizados (drf-to-laravel-todo)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/docker-cleanup.sh
+StandardOutput=journal
+StandardError=journal

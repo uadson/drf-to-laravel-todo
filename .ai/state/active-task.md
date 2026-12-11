@@ -2,31 +2,31 @@
 
 > Arquivo operacional. Atualize ao iniciar, pausar ou concluir uma etapa.
 
-- **Task ID:** ETAPA-02
-- **Feature:** `FEAT-001` — Especificação, Contrato Único da API REST e ADRs
-- **Status:** COMPLETED (aguardando aprovação do usuário para Etapa 3)
+- **Task ID:** ETAPA-03
+- **Feature:** `FEAT-001` — Infraestrutura Docker (`/infra`) e Bootstrap DRF + Laravel (`TASK-001`..`TASK-003`)
+- **Status:** COMPLETED (aguardando aprovação do usuário para Etapa 4)
 - **Responsável/agente:** Arquiteto e Engenheiro Python/PHP
 
 ## Objetivo atual
 
-Especificar integralmente o domínio TODO (`FEAT-001`), definir o contrato HTTP/JSON unificado entre DRF e Laravel, decompor plano e tarefas e registrar os ADRs fundacionais (`ADR-001` a `ADR-004`).
+Disponibilizar a infraestrutura Docker Compose + PostgreSQL 16 (bancos isolados) e inicializar `apps/drf-todo` (porta `8100`) e `apps/laravel-todo` (porta `8101`) com `GET /api/v1/health` validado em TDD.
 
 ## Contexto carregado
 
-- `specs/features/001-todo-app/spec.md` (`FR-001`..`FR-015`, `AC-001`..`AC-015`)
-- `specs/features/001-todo-app/api-contract.md` (15 endpoints, `Bearer`, sem trailing slash, `422` unificado, paginação `{items, meta}`, `404` anti-IDOR)
-- `docs/architecture/decisions/ADR-001..004`
+- `infra/docker/docker-compose.yml` (`postgres` `:5433`, `drf-todo` `:8100`, `laravel-todo` `:8101`)
+- `apps/drf-todo/` (Django 5.2 + DRF 3.18 + `uv` + `CustomUser`)
+- `apps/laravel-todo/` (Laravel 13 + Sanctum 4.5 + `PHPUnit` + `JsonResource::withoutWrapping()`)
 
 ## Concluído
 
-- Criação de `spec.md`, `api-contract.md`, `plan.md`, `tasks.md` e `verification.md` em `specs/features/001-todo-app/`.
-- Criação de `ADR-001` a `ADR-004` e índice em `docs/architecture/decisions/README.md`.
-- Atualização de `AGENTS.md`, `docs/pedagogia/README.md` (5 pontos de divergência padrão DRF vs Laravel) e `.ai/context/project-context.md`.
+- `TASK-001`: `/infra/docker/` e `/infra/maintenance/` criados e containers em execução saudável.
+- `TASK-002`: Bootstrap DRF, `CustomUser` migrado no Postgres `drf_todo`, `GET /api/v1/health` verde em TDD (`pytest` + `ruff`).
+- `TASK-003`: Bootstrap Laravel via Composer no Docker, Sanctum instalado, migrado no Postgres `laravel_todo`, `GET /api/v1/health` verde em TDD (`PHPUnit`).
 
 ## Próximas ações
 
-- Aguardar aprovação explícita do usuário para iniciar a **Etapa 3** (Infraestrutura Docker `/infra` e bootstrap de `apps/drf-todo` e `apps/laravel-todo`).
+- Aguardar aprovação explícita do usuário para iniciar a **Etapa 4** (`TASK-004` a `TASK-007`: Models `Category` e `Task`, migrations e regras de persistência com TDD).
 
 ## Bloqueios e decisões pendentes
 
-- Nenhum bloqueio. Repositório remoto GitHub (`origin`) ativo e sincronizado.
+- Portas do host ajustadas para `8100` (DRF), `8101` (Laravel) e `5433` (PostgreSQL) devido a serviços pré-existentes nas portas `8000` e `5432`.

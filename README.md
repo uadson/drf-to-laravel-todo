@@ -14,7 +14,7 @@ Monorepo didático desenvolvido com **Desenvolvimento Orientado a Especificaçõ
 | **Frontend** | Django Templates + Alpine.js + Bootstrap 5 | Blade + Alpine.js + Bootstrap 5 |
 | **Banco de dados** | PostgreSQL (banco `drf_todo`) | PostgreSQL (banco `laravel_todo`) |
 | **Testes (TDD)** | `pytest` + `pytest-django` | `PHPUnit` (via container Docker) |
-| **Porta local prevista** | `8000` | `8001` |
+| **Porta local padrão** | `8100` (parametrizável via `DRF_PORT`) | `8101` (parametrizável via `LARAVEL_PORT`) |
 
 ## Escopo funcional do TODO
 
@@ -48,9 +48,9 @@ drf-to-laravel-todo/
 
 ## Roteiro pedagógico (1 etapa por vez)
 
-1. **Etapa 1 (atual):** Fundação do projeto, adaptação do `sdd-standard` e glossário DRF → Laravel.
-2. **Etapa 2:** Especificação `FEAT-001`, contrato único da API REST e ADRs arquiteturais.
-3. **Etapa 3:** Infraestrutura Docker (`/infra`) e bootstrap das duas aplicações (`manage.py` vs `artisan`).
+1. **Etapa 1:** Fundação do projeto, adaptação do `sdd-standard` e glossário DRF → Laravel *(concluída)*.
+2. **Etapa 2:** Especificação `FEAT-001`, contrato único da API REST e ADRs arquiteturais *(concluída)*.
+3. **Etapa 3 (atual):** Infraestrutura Docker (`/infra`) e bootstrap das duas aplicações (`manage.py` vs `artisan`) com `/api/v1/health` em TDD *(concluída)*.
 4. **Etapa 4:** Camada de dados, migrations e modelos com TDD (`Django ORM` vs `Eloquent`).
 5. **Etapa 5:** Camada de API REST com TDD (`Serializer/ViewSet` vs `FormRequest/Resource/Controller` + Token/Sanctum).
 6. **Etapa 6:** Frontend integrado com Alpine.js + Bootstrap 5 (`Django Templates` vs `Blade`).
