@@ -43,15 +43,15 @@ Não leia todo o repositório indiscriminadamente.
 - **Fluxo Git:** trabalhar em branch específica da etapa/funcionalidade, realizar commits coesos, mesclar na `main` e criar tag semântica versionada após validação.
 - **Não declarar concluído sem verificação:** executar `python3 scripts/validate.py` e as suítes de testes aplicáveis antes de encerrar qualquer etapa.
 
-## Estrutura atual do monorepo (Etapa 1)
+## Estrutura atual do monorepo (Etapa 2)
 
 | Caminho | Responsabilidade | Estado |
 |---|---|---|
-| `.ai/` | Governança, contexto, glossário, agentes, skills, workflows, templates e estado | Ativo (Etapa 1) |
-| `docs/` | Visão do produto, arquitetura, stack, setup, segurança e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 1) |
-| `specs/` | Especificações de funcionalidades (`specs/features/`) | Preparado (Etapa 2) |
+| `.ai/` | Governança, contexto, glossário, agentes, skills, workflows, templates e estado | Ativo (Etapa 1+) |
+| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`docs/architecture/decisions/ADR-001..004`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 2) |
+| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 2) |
 | `changes/` | Propostas de mudança e arquivo histórico | Preparado |
-| `scripts/validate.py` | Validação estrutural dos artefatos SDD | Ativo (Etapa 1) |
+| `scripts/validate.py` | Validação estrutural dos artefatos SDD | Ativo (Etapa 1+) |
 | `apps/drf-todo/` | Aplicação backend + templates Django REST Framework (porta prevista `8000`) | Reservado (Etapa 3+) |
 | `apps/laravel-todo/` | Aplicação backend + Blade Laravel (porta prevista `8001`) | Reservado (Etapa 3+) |
 | `infra/docker/` | `docker-compose.yml`, `Dockerfile`s e `env-example` | Reservado (Etapa 3+) |

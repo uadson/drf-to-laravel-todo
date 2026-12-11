@@ -6,7 +6,7 @@
 
 - **Nome:** `drf-to-laravel-todo`
 - **Descrição:** Monorepo pedagógico com duas aplicações equivalentes de lista de tarefas (TODO) — uma em Django REST Framework (Python) e outra em Laravel (PHP) — ambas com frontend em Alpine.js + Bootstrap 5.
-- **Estágio:** Etapa 1 — Fundação do projeto e adaptação do framework `sdd-standard`
+- **Estágio:** Etapa 2 — Especificação `FEAT-001`, Contrato Único da API REST e ADRs concluídos
 - **Responsável:** Uadson Feitosa
 
 ## Problema e objetivo
@@ -40,8 +40,8 @@ Monorepo com duas aplicações web/API independentes (`apps/drf-todo` e `apps/la
 
 ## Estado atual
 
-- **Concluído:** Etapa 1 (adaptação do `sdd-standard`, definição de governança, contexto, glossário DRF → Laravel e documentação inicial).
-- **Próxima entrega:** Etapa 2 — Especificação funcional (`FEAT-001`), contrato único da API REST e ADRs.
+- **Concluído:** Etapa 1 (adaptação do `sdd-standard`, governança e glossário) e Etapa 2 (`specs/features/001-todo-app/spec.md`, `api-contract.md`, `plan.md`, `tasks.md`, `verification.md` e `ADR-001`..`ADR-004`).
+- **Próxima entrega:** Etapa 3 — Infraestrutura Docker (`/infra`) e bootstrap das duas aplicações (`apps/drf-todo` e `apps/laravel-todo`).
 
 ## Links internos importantes
 
