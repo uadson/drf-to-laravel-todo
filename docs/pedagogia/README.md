@@ -16,8 +16,8 @@ Para cada etapa:
 | Etapa | Foco técnico e pedagógico | Estado |
 |---|---|---|
 | **Etapa 1** | Fundação SDD, governança e Glossário DRF → Laravel | **Concluída** |
-| **Etapa 2** | Especificação (`FEAT-001`), contrato JSON único e ADRs | Pendente (próxima etapa) |
-| **Etapa 3** | Docker (`/infra`) e anatomia dos projetos (`manage.py` vs `artisan`, `uv` vs `composer`) | Pendente |
+| **Etapa 2** | Especificação (`FEAT-001`), contrato JSON único e ADRs | **Concluída** |
+| **Etapa 3** | Docker (`/infra`) e anatomia dos projetos (`manage.py` vs `artisan`, `uv` vs `composer`) | Pendente (próxima etapa) |
 | **Etapa 4** | Persistência com TDD: `Django ORM + makemigrations` vs `Eloquent + migrations imperativas` | Pendente |
 | **Etapa 5** | API REST + Auth com TDD: `Serializer/ViewSet/TokenAuth` vs `FormRequest/Resource/Controller/Sanctum` | Pendente |
 | **Etapa 6** | Frontend integrado: `Django Templates` vs `Blade`, ambos com `Alpine.js + Bootstrap 5` | Pendente |
@@ -31,5 +31,29 @@ Antes de escrever a primeira linha de Django ou Laravel, estabelecemos dois pont
    No Django você tende a agrupar `models.py`, `serializers.py` e `views.py` dentro de um app (`tasks/`). No Laravel, você encontrará `app/Models/Task.php`, `app/Http/Requests/StoreTaskRequest.php`, `app/Http/Resources/TaskResource.php` e `app/Http/Controllers/Api/TaskController.php` organizados por responsabilidade técnica.
 2. **O `Serializer` do DRF se divide em dois no Laravel:**
    No DRF, um `ModelSerializer` valida a entrada **e** formata a saída JSON. No Laravel, validar a entrada é responsabilidade do `FormRequest`, enquanto formatar o JSON de saída é responsabilidade do `JsonResource`.
+
+## O que aprendemos na Etapa 2 (Por que DRF e Laravel divergem por padrão e como convergir)
+
+Ao definir o contrato único em `specs/features/001-todo-app/api-contract.md` (`ADR-002`), mapeamos **5 diferenças padrão** importantes entre os dois frameworks:
+
+1. **Trailing slash nas rotas:**
+   - *Padrão DRF:* gera URLs com barra final (`/api/v1/tasks/`).
+   - *Padrão Laravel:* não usa barra final (`/api/v1/tasks`).
+   - *Convergência:* configurar `DefaultRouter(trailing_slash=False)` no DRF.
+2. **Prefixo do token no cabeçalho `Authorization`:**
+   - *Padrão DRF (`TokenAuthentication`):* espera `Authorization: Token <key>`.
+   - *Padrão Laravel (`Sanctum`):* espera `Authorization: Bearer <token>`.
+   - *Convergência:* criar uma subclasse `BearerTokenAuthentication` no DRF definindo `keyword = "Bearer"`.
+3. **Código HTTP e formato dos erros de validação:**
+   - *Padrão DRF:* retorna HTTP `400` com `{"campo": ["erro"]}`.
+   - *Padrão Laravel:* retorna HTTP `422` com `{"message": "...", "errors": {"campo": ["erro"]}}`.
+   - *Convergência:* adicionar um `custom_exception_handler` no DRF para traduzir `ValidationError` para o formato `422` unificado.
+4. **Envelope JSON (`data`) e estrutura de paginação:**
+   - *Padrão DRF:* objeto único sem wrapper; paginação retorna `{count, next, previous, results}`.
+   - *Padrão Laravel (`JsonResource`):* envolve em `{"data": ...}` e pagina com `{data, links, meta}`.
+   - *Convergência:* usar `JsonResource::withoutWrapping()` no Laravel e padronizar a listagem em ambos como `{"items": [...], "meta": {"current_page", "per_page", "total", "last_page"}}`.
+5. **Isolamento por usuário (anti-IDOR com `404`):**
+   - *DRF:* filtrar `get_queryset()` por `self.request.user` faz com que IDs de outros usuários retornem `404` naturalmente.
+   - *Laravel:* uma `Policy` retorna `403` por padrão quando falha; para evitar vazar a existência de IDs alheios, usamos `Response::denyAsNotFound()` junto ao escopo por usuário.
 
 Consulte o mapa completo de equivalências em [.ai/context/glossary.md](../../.ai/context/glossary.md).

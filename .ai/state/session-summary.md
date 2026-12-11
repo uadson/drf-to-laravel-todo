@@ -2,29 +2,28 @@
 
 ## Objetivo
 
-Executar a Etapa 1 do projeto pedagógico `drf-to-laravel-todo`, adaptando o framework `sdd-standard` para o contexto bilíngue Python (Django REST Framework) → PHP (Laravel).
+Executar a Etapa 2 do projeto `drf-to-laravel-todo`: especificar a funcionalidade `FEAT-001`, harmonizar o contrato REST entre DRF e Laravel e registrar as decisões arquiteturais em ADRs.
 
 ## Alterações realizadas
 
-- Monorepo inicializado em `/home/uadson/repos/drf-to-laravel-todo` a partir de `sdd-standard.zip`.
-- Documentos de governança, contexto, glossário DRF → Laravel, skill pedagógica e documentação base em `docs/` preenchidos em PT-BR sem placeholders pendentes.
+- Criados os artefatos completos em `specs/features/001-todo-app/` (`spec.md`, `api-contract.md`, `plan.md`, `tasks.md`, `verification.md`).
+- Criados `ADR-001` a `ADR-004` e índice em `docs/architecture/decisions/`.
+- Atualizados `AGENTS.md`, `docs/pedagogia/README.md`, `.ai/context/project-context.md` e `.ai/state/`.
 
 ## Decisões tomadas
 
-- Monorepo único com `apps/drf-todo`, `apps/laravel-todo` e `infra/`.
-- Escopo Avançado: tarefas com status, prioridade, data limite, filtros, busca, paginação, categorias (1:N) e autenticação por token (DRF Token Auth vs Sanctum).
-- Banco de dados PostgreSQL via Docker Compose (dois bancos isolados).
-- Frontend servido via Django Templates e Blade utilizando Alpine.js + Bootstrap 5.
+- Rotas `/api/v1/*` sem trailing slash; `Authorization: Bearer <token>`; login por `email`.
+- Objeto único sem wrapper `data`; paginação `{items, meta}`; erros de validação em HTTP `422` `{message, errors}`; isolamento anti-IDOR retornando `404`.
+- Ordenação de `priority` via `Case/When` semântico (`low < medium < high`).
 
 ## Verificações executadas
 
-- Validação estrutural com `python3 scripts/validate.py` e checagem de placeholders residuais.
+- `python3 scripts/validate.py` e checagem de placeholders `TODO` nos artefatos da Etapa 2.
 
 ## Problemas/pendências
 
-- `php` e `composer` não estão disponíveis no host; serão executados exclusivamente dentro dos containers Docker a partir da Etapa 3.
-- Sem repositório remoto Git configurado para `git push`.
+- Nenhum problema técnico; aguardando aprovação do usuário para iniciar a Etapa 3 (Docker e bootstrap das duas aplicações).
 
 ## Próxima ação recomendada
 
-Solicitar aprovação do usuário para iniciar a Etapa 2 (Especificação `FEAT-001`, Contrato Único da API REST e ADRs).
+Solicitar aprovação do usuário para iniciar a Etapa 3 (`TASK-001` a `TASK-003`).
