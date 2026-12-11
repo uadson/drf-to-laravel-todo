@@ -8,7 +8,7 @@
 
 | Requisito / Critério | Verificação / Evidência prevista | Resultado | Observações |
 |---|---|---|---|
-| FR-001 / AC-001 | Teste `GET /api/v1/health` (`pytest` & `PHPUnit`) | NOT_RUN | Previsto na Etapa 3 (`TASK-002`, `TASK-003`) |
+| FR-001 / AC-001 | `tests/test_health_api.py` (`pytest`: 1 passed) & `tests/Feature/HealthApiTest.php` (`PHPUnit`: 3 passed) + `curl` `:8100` e `:8101` | PASS | Concluído na Etapa 3 (`TASK-002`, `TASK-003`) |
 | FR-002 / AC-002 | Teste `POST /api/v1/auth/register` (`pytest` & `PHPUnit`) | NOT_RUN | Previsto na Etapa 5 (`TASK-008`, `TASK-009`) |
 | FR-003 / AC-003 | Teste `POST /api/v1/auth/login` válido e inválido (`pytest` & `PHPUnit`) | NOT_RUN | Previsto na Etapa 5 (`TASK-008`, `TASK-009`) |
 | FR-004 / AC-004 | Teste `GET /api/v1/auth/me` com e sem token | NOT_RUN | Previsto na Etapa 5 (`TASK-008`, `TASK-009`) |
@@ -28,16 +28,16 @@
 
 | Verificação | Resultado | Comando / Evidência |
 |---|---|---|
-| Validação estrutural SDD | PASS | `python3 scripts/validate.py` (`VALIDAÇÃO: OK` na Etapa 2) |
-| Testes unitários e API (DRF) | NOT_RUN | `uv run pytest` (a partir da Etapa 3/4) |
-| Testes unitários e Feature (Laravel) | NOT_RUN | `docker compose exec laravel-todo php artisan test` (a partir da Etapa 3/4) |
-| Análise estática / Lint | NOT_RUN | A executar nas etapas de código |
+| Validação estrutural SDD | PASS | `python3 scripts/validate.py` (`VALIDAÇÃO: OK`) |
+| Testes unitários e API (DRF) | PASS (parcial Etapa 3) | `pytest` (`1 passed` para `FR-001` no container `drf-todo`) |
+| Testes unitários e Feature (Laravel) | PASS (parcial Etapa 3) | `php artisan test` (`3 passed, 4 assertions` incluindo `HealthApiTest`) |
+| Análise estática / Lint | PASS (DRF Etapa 3) | `uv run ruff check .` (`All checks passed!`) |
 | Segurança (anti-IDOR, validação, XSS) | NOT_RUN | Testes automatizados e revisão na Etapa 5–7 |
 
 ## Divergências e pendências
 
-- Implementação de código prevista para iniciar apenas após aprovação explícita da Etapa 3.
+- Etapa 3 concluída com `FR-001 / AC-001` aprovado; demais requisitos previstos para as Etapas 4 a 7.
 
 ## Conclusão
 
-NOT_RUN — matriz de rastreabilidade preparada na Etapa 2; execução de testes prevista para as Etapas 3 a 7.
+PASS_WITH_LIMITATIONS — Etapa 3 concluída (`FR-001` verificado com TDD em ambas as stacks); requisitos `FR-002`..`FR-015` aguardam implementação nas próximas etapas.

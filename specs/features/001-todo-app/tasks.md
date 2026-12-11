@@ -7,17 +7,17 @@
 
 ## Etapa 3 — Infraestrutura Docker (`/infra`) e Bootstrap das Aplicações
 
-- [ ] **TASK-001** — Criar infraestrutura Docker (`/infra/docker/docker-compose.yml`, `env-example`, Dockerfiles e scripts init para criar os bancos `drf_todo` e `laravel_todo`) e `/infra/maintenance/` (`docker-cleanup.*`) (requisitos: NFR-006; depende de: nenhuma)
-  - Resultado esperado: Serviços `postgres`, `drf-todo` (`:8000`) e `laravel-todo` (`:8001`) sobem com `docker compose up`.
-  - Verificação: `docker compose -f infra/docker/docker-compose.yml config` e saúde do container Postgres.
+- [x] **TASK-001** — Criar infraestrutura Docker (`/infra/docker/docker-compose.yml`, `env-example`, Dockerfiles e scripts init para criar os bancos `drf_todo` e `laravel_todo`) e `/infra/maintenance/` (`docker-cleanup.*`) (requisitos: NFR-006; depende de: nenhuma)
+  - Resultado esperado: Serviços `postgres`, `drf-todo` (`:8100`) e `laravel-todo` (`:8101`) sobem com `docker compose up`.
+  - Verificação: `docker compose -f infra/docker/docker-compose.yml config` e saúde do container Postgres (`OK` na Etapa 3).
 
-- [ ] **TASK-002** — Inicializar projeto Django + DRF com `uv` em `apps/drf-todo` (`pytest`, `pytest-django`, `psycopg`, `djangorestframework`, `CustomUser`) e endpoint `GET /api/v1/health` com TDD (requisitos: FR-001, NFR-006; depende de: TASK-001)
+- [x] **TASK-002** — Inicializar projeto Django + DRF com `uv` em `apps/drf-todo` (`pytest`, `pytest-django`, `psycopg`, `djangorestframework`, `CustomUser`) e endpoint `GET /api/v1/health` com TDD (requisitos: FR-001, NFR-006; depende de: TASK-001)
   - Resultado esperado: Estrutura Django inicializada com `uv`, banco conectado ao `drf_todo`, `pytest` rodando.
-  - Verificação: `uv run pytest` passando para `/api/v1/health`.
+  - Verificação: `uv run pytest` e `ruff check .` passando para `/api/v1/health` (`OK` na Etapa 3).
 
-- [ ] **TASK-003** — Inicializar projeto Laravel + Sanctum em `apps/laravel-todo` via container Docker e endpoint `GET /api/v1/health` com TDD (requisitos: FR-001, NFR-006; depende de: TASK-001)
+- [x] **TASK-003** — Inicializar projeto Laravel + Sanctum em `apps/laravel-todo` via container Docker e endpoint `GET /api/v1/health` com TDD (requisitos: FR-001, NFR-006; depende de: TASK-001)
   - Resultado esperado: Estrutura Laravel inicializada via Composer no container, banco conectado ao `laravel_todo`, `PHPUnit` rodando.
-  - Verificação: `docker compose -f infra/docker/docker-compose.yml exec laravel-todo php artisan test` passando para `/api/v1/health`.
+  - Verificação: `docker compose -f infra/docker/docker-compose.yml exec laravel-todo php artisan test` passando para `/api/v1/health` (`OK` na Etapa 3).
 
 ---
 

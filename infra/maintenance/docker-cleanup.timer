@@ -1,0 +1,9 @@
+[Unit]
+Description=Agendamento semanal de limpeza segura do Docker (drf-to-laravel-todo)
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

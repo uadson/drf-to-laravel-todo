@@ -1,0 +1,17 @@
+# Banco de Dados PostgreSQL
+POSTGRES_USER=todo_user
+POSTGRES_PASSWORD=todo_dev_password
+POSTGRES_DB=drf_todo
+POSTGRES_PORT=5433
+
+# Aplicação Python / Django REST Framework
+DRF_PORT=8100
+DRF_DB_NAME=drf_todo
+DJANGO_SECRET_KEY=troque-esta-chave-em-desenvolvimento
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,drf-todo
+
+# Aplicação PHP / Laravel
+LARAVEL_PORT=8101
+LARAVEL_DB_NAME=laravel_todo
+LARAVEL_TEST_DB_NAME=laravel_todo_test

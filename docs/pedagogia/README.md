@@ -17,8 +17,8 @@ Para cada etapa:
 |---|---|---|
 | **Etapa 1** | Fundação SDD, governança e Glossário DRF → Laravel | **Concluída** |
 | **Etapa 2** | Especificação (`FEAT-001`), contrato JSON único e ADRs | **Concluída** |
-| **Etapa 3** | Docker (`/infra`) e anatomia dos projetos (`manage.py` vs `artisan`, `uv` vs `composer`) | Pendente (próxima etapa) |
-| **Etapa 4** | Persistência com TDD: `Django ORM + makemigrations` vs `Eloquent + migrations imperativas` | Pendente |
+| **Etapa 3** | Docker (`/infra`) e anatomia dos projetos (`manage.py` vs `artisan`, `uv` vs `composer`) | **Concluída** |
+| **Etapa 4** | Persistência com TDD: `Django ORM + makemigrations` vs `Eloquent + migrations imperativas` | Pendente (próxima etapa) |
 | **Etapa 5** | API REST + Auth com TDD: `Serializer/ViewSet/TokenAuth` vs `FormRequest/Resource/Controller/Sanctum` | Pendente |
 | **Etapa 6** | Frontend integrado: `Django Templates` vs `Blade`, ambos com `Alpine.js + Bootstrap 5` | Pendente |
 | **Etapa 7** | Verificação SDD (`verification.md`), revisão comparativa final e entrega | Pendente |
@@ -55,5 +55,22 @@ Ao definir o contrato único em `specs/features/001-todo-app/api-contract.md` (`
 5. **Isolamento por usuário (anti-IDOR com `404`):**
    - *DRF:* filtrar `get_queryset()` por `self.request.user` faz com que IDs de outros usuários retornem `404` naturalmente.
    - *Laravel:* uma `Policy` retorna `403` por padrão quando falha; para evitar vazar a existência de IDs alheios, usamos `Response::denyAsNotFound()` junto ao escopo por usuário.
+
+## O que aprendemos na Etapa 3 (Anatomia dos projetos e bootstrap: DRF vs Laravel)
+
+Ao inicializar `apps/drf-todo` e `apps/laravel-todo` lado a lado e implementar `GET /api/v1/health` em TDD, comparamos quatro pilares de anatomia:
+
+1. **CLI administrativa (`manage.py` vs `artisan`):**
+   - `python manage.py makemigrations / migrate / runserver` ↔ `php artisan migrate / install:api / serve / test`.
+   - No Laravel, `artisan` também inclui scaffolding rápido de API (`php artisan install:api`), que já instala o Sanctum, cria `routes/api.php` e registra o roteamento em `bootstrap/app.php`.
+2. **Dependências (`uv` vs `Composer`):**
+   - `pyproject.toml` + `uv.lock` (`uv sync`) ↔ `composer.json` + `composer.lock` (`composer install`).
+   - Ambos trabalham com resolução determinística por lockfile; no projeto, `uv` roda no host e no container Python, enquanto `Composer` roda isolado no container PHP 8.3.
+3. **Configuração (`settings.py` vs `config/*.php` + `bootstrap/app.php`):**
+   - No Django, quase toda a configuração fica centralizada em `config/settings.py` e no `config/urls.py`.
+   - No Laravel 13, a configuração é modularizada em `config/*.php` + `.env`, e roteamento/exceções/middlewares ficam em `bootstrap/app.php` (onde `shouldRenderJsonWhen` já garante JSON em `api/*`) e `app/Providers/AppServiceProvider.php` (onde aplicamos `JsonResource::withoutWrapping()`).
+4. **Usuário autenticado (`CustomUser` vs `User` + `HasApiTokens`):**
+   - No Django, definimos `AUTH_USER_MODEL = "accounts.CustomUser"` **antes** da primeira migration para autenticar por `email` (equivalente nativo da tabela `users` do Laravel).
+   - No Laravel 13, `App\Models\User` já traz login por `email`, usa atributos PHP modernos (`#[Fillable]`, `#[Hidden]`) e ganha tokens de API adicionando o trait `HasApiTokens` do Sanctum.
 
 Consulte o mapa completo de equivalências em [.ai/context/glossary.md](../../.ai/context/glossary.md).

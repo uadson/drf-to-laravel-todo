@@ -1,0 +1,84 @@
+name: drf-to-laravel-todo
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: drf_laravel_postgres
+    env_file:
+      - ./.env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-todo_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-todo_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-drf_todo}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init-databases.sh:/docker-entrypoint-initdb.d/init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-todo_user} -d ${POSTGRES_DB:-drf_todo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - todo_network
+
+  drf-todo:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    container_name: drf_laravel_drf
+    env_file:
+      - ./.env
+    environment:
+      DB_NAME: ${DRF_DB_NAME:-drf_todo}
+      DB_USER: ${POSTGRES_USER:-todo_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-todo_dev_password}
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-troque-esta-chave-em-desenvolvimento}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-True}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,drf-todo}
+    ports:
+      - "${DRF_PORT:-8100}:8000"
+    volumes:
+      - ../../apps/drf-todo:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - todo_network
+
+  laravel-todo:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.laravel
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: drf_laravel_laravel
+    env_file:
+      - ./.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${LARAVEL_DB_NAME:-laravel_todo}
+      DB_USERNAME: ${POSTGRES_USER:-todo_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-todo_dev_password}
+    ports:
+      - "${LARAVEL_PORT:-8101}:8000"
+    volumes:
+      - ../../apps/laravel-todo:/var/www/html
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - todo_network
+
+volumes:
+  postgres_data:
+
+networks:
+  todo_network:
+    driver: bridge

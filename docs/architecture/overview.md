@@ -11,7 +11,7 @@ Monorepo didático contendo **duas aplicações monolíticas modulares independe
 |                       Navegador (Usuário Final)                       |
 |            Alpine.js + Bootstrap 5 (consumindo /api/v1/*)             |
 +-------------------+-------------------------------+-------------------+
-                    | HTTP :8000                    | HTTP :8001
+                    | HTTP :8100                    | HTTP :8101
                     v                               v
 +-----------------------------------+   +-------------------------------+
 |    apps/drf-todo (Python 3.13)    |   |  apps/laravel-todo (PHP 8.3+) |
@@ -30,8 +30,8 @@ Monorepo didático contendo **duas aplicações monolíticas modulares independe
 
 ## Módulos e responsabilidades
 
-- **`apps/drf-todo` (porta `8000`):** implementação de referência no ecossistema Python/Django. Expõe a página principal via Django Templates e a API `/api/v1/` via DRF.
-- **`apps/laravel-todo` (porta `8001`):** tradução idiomática no ecossistema PHP/Laravel. Expõe a página principal via Blade e a API `/api/v1/` via Controllers, FormRequests, JsonResources e Sanctum.
+- **`apps/drf-todo` (porta `8100`):** implementação de referência no ecossistema Python/Django. Expõe a página principal via Django Templates e a API `/api/v1/` via DRF.
+- **`apps/laravel-todo` (porta `8101`):** tradução idiomática no ecossistema PHP/Laravel. Expõe a página principal via Blade e a API `/api/v1/` via Controllers, FormRequests, JsonResources e Sanctum.
 - **`infra/docker` e `infra/maintenance`:** orquestração de containers (PostgreSQL, aplicação PHP/Laravel, aplicação Python/DRF) e rotinas de limpeza Docker.
 - **`specs/` e `docs/pedagogia/`:** fonte única do contrato REST e guias comparativos etapa a etapa.
 
