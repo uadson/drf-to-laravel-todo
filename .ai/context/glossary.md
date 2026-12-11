@@ -1,0 +1,23 @@
+# Glossário pedagógico: Django REST Framework → Laravel
+
+Este dicionário mapeia os conceitos equivalentes entre **Python / Django / DRF** e **PHP / Laravel** usados neste projeto. Sempre respeite os padrões idiomáticos de cada framework ao fazer a tradução.
+
+| Conceito | Django / DRF (Python) | Laravel (PHP) | Notas pedagógicas |
+|---|---|---|---|
+| **Estrutura do projeto** | Projeto raiz (`config/`) + Apps modulares (`tasks/`, `accounts/`) | Aplicação única com camadas (`app/Models/`, `app/Http/`, `routes/`) | Django divide por *domínio/app*; Laravel divide por *camada técnica*. |
+| **CLI administrativa** | `python manage.py <comando>` | `php artisan <comando>` | `artisan` também oferece geradores ricos (`make:model`, `make:request`, `make:resource`, `make:policy`). |
+| **Gerenciador de pacotes** | `uv` (`pyproject.toml` + `uv.lock`) | `Composer` (`composer.json` + `composer.lock`) | `uv sync` ≈ `composer install`; ambos garantem builds determinísticos via lockfile. |
+| **Configuração e segredos** | `settings.py` + variáveis de ambiente (`.env`) | Diretório `config/*.php` + helper `env()` / `config()` + `.env` | Em produção o Laravel faz cache de `config/` (`config:cache`); nunca use `env()` fora de `config/`. |
+| **ORM e Modelos** | `django.db.models.Model` (campos declarados na classe) | `Illuminate\Database\Eloquent\Model` (Active Record; colunas vêm da tabela) | No Django o schema mora no `Model`; no Laravel o schema mora na *migration* e o `Model` declara `$fillable` e `$casts`. |
+| **Migrações de banco** | `makemigrations` + `migrate` (declarativo: calcula diff do Model) | `make:migration` + `migrate` (imperativo: você escreve `Schema::create/table`) | Diferença cultural central: Django infere a migration; Laravel explicita a mudança no arquivo de migration. |
+| **Consultas e filtros** | `QuerySet` e `Manager` (`Task.objects.filter(...)`) | Query Builder e Eloquent `Scopes` (`Task::query()->where(...)`) | `Task.objects.active()` (Manager/QuerySet custom) ≈ `Task::active()->get()` (`scopeActive` no Model). |
+| **Relacionamentos e N+1** | `ForeignKey`, `related_name`, `select_related()` / `prefetch_related()` | `belongsTo()`, `hasMany()`, `with('category')` (Eager Loading) | `select_related('category')` / `prefetch_related('tasks')` traduz diretamente para `with('category')` / `with('tasks')`. |
+| **Validação de entrada** | `Serializer.validate_*` e `Field` validators | `FormRequest` (`rules()`, `authorize()`, `messages()`) | O DRF unifica entrada+saída no `Serializer`; o Laravel separa entrada (`FormRequest`) de saída (`JsonResource`). |
+| **Serialização de saída** | `ModelSerializer` (`fields`, `SerializerMethodField`) | `JsonResource` (`toArray(Request $request)`) e `ResourceCollection` | `Serializer(instance, many=True).data` ≈ `TaskResource::collection($tasks)`. |
+| **Roteamento** | `urls.py` + `DefaultRouter` (`router.register`) | `routes/api.php` + `Route::apiResource(...)` e `routes/web.php` | `DefaultRouter` gera rotas CRUD automaticamente; `Route::apiResource` gera `index, store, show, update, destroy`. |
+| **Controladores** | `ModelViewSet` / `APIView` | `Controller` (`__construct`, métodos REST) | No DRF um `ModelViewSet` já traz ações CRUD; no Laravel o `Controller` implementa os métodos explícitos (ou usa traits/actions). |
+| **Autenticação por token** | `rest_framework.authtoken` (`TokenAuthentication`, header `Authorization: Token <key>`) | `Laravel Sanctum` (`HasApiTokens`, `createToken()`, `Authorization: Bearer <token>`) | Ambos persistem tokens vinculados ao usuário no banco e permitem revogação imediata no logout. |
+| **Autorização / Ownership** | `BasePermission` + filtro em `get_queryset()` | `Policy` (`view`, `update`, `delete`) + escopo de query (`$request->user()->tasks()`) | `get_object_or_404` + `IsOwner` no DRF ≈ `Gate::authorize('update', $task)` / `$this->authorize()` no Laravel. |
+| **Middleware** | `MIDDLEWARE` em `settings.py` (processa request/response) | Middleware em `bootstrap/app.php` e grupos (`api`, `web`, `auth:sanctum`) | Conceito praticamente idêntico nos dois frameworks. |
+| **Templates HTML** | `Django Templates` (`{% extends %}`, `{% block %}`, `{{ var }}`) | `Blade` (`@extends`, `@section`, `{{ $var }}`) | Cuidado com `@{{ ... }}` no Blade ou conflitos `{{ }}` ao misturar com Alpine.js (preferir `x-text`). |
+| **Testes automatizados** | `pytest` + `pytest-django` + `APIClient` + `@pytest.mark.django_db` | `PHPUnit` (`Tests\TestCase` + `RefreshDatabase` + `$this->actingAs()` / `$this->getJson()`) | `APIClient().force_authenticate(user)` ≈ `Sanctum::actingAs($user)`. |

@@ -1,0 +1,30 @@
+version: "1.0"
+description: "Catálogo descritivo de papéis de agentes do projeto."
+
+agents:
+  - id: orchestrator
+    file: orchestrator/agent.md
+    enabled: true
+    kind: coordinator
+    purpose: "Classificar solicitações, selecionar especialistas e acompanhar o workflow."
+
+  - id: architect
+    file: architect/agent.md
+    enabled: true
+    kind: specialist
+    purpose: "Avaliar arquitetura, impactos técnicos e decisões de design."
+
+  - id: engineer
+    file: engineer/agent.md
+    enabled: true
+    kind: specialist
+    purpose: "Implementar mudanças conforme especificações e padrões."
+
+  - id: qa
+    file: qa/agent.md
+    enabled: true
+    kind: specialist
+    purpose: "Planejar e executar verificações e reportar evidências."
+
+# Este registro é independente de fornecedor. Cada harness pode exigir
+# configuração adicional para descobrir, instanciar ou delegar agentes.
