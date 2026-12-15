@@ -10,3 +10,6 @@ apps/laravel-todo/node_modules/
 apps/laravel-todo/storage/logs/*.log
 infra/docker/.env
 apps/laravel-todo/.env
+apps/slim-todo/vendor/
+apps/slim-todo/var/
+apps/slim-todo/.env

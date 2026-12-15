@@ -31,7 +31,8 @@ Nunca armazene segredos reais no repositório. As seguintes variáveis serão do
 
 - Aplicação DRF: `http://localhost:8100` (health: `http://localhost:8100/api/v1/health`)
 - Aplicação Laravel: `http://localhost:8101` (health: `http://localhost:8101/api/v1/health`)
-- PostgreSQL 16 exposto no host em: `127.0.0.1:5433` (bancos `drf_todo`, `laravel_todo`, `laravel_todo_test`)
+- Aplicação Slim 4: `http://localhost:8102` (health: `http://localhost:8102/api/v1/health`)
+- PostgreSQL 16 exposto no host em: `127.0.0.1:5433` (bancos `drf_todo`, `laravel_todo`, `laravel_todo_test`, `slim_todo`, `slim_todo_test`)
 
 ## Testes e verificações
 
@@ -48,4 +49,8 @@ Nunca armazene segredos reais no repositório. As seguintes variáveis serão do
 - **Testes PHP (Laravel via Docker):**
   ```bash
   docker compose -f infra/docker/docker-compose.yml exec -T laravel-todo php artisan test
+  ```
+- **Testes PHP (Slim 4 via Docker):**
+  ```bash
+  docker compose -f infra/docker/docker-compose.yml exec -T slim-todo vendor/bin/phpunit
   ```

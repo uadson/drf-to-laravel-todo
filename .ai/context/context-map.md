@@ -9,7 +9,7 @@ Use este índice para localizar a fonte correta. Leia somente o que for pertinen
 | Segurança | `.ai/governance/security-policy.md` |
 | Critérios de conclusão | `.ai/governance/definition-of-done.md` |
 | Resumo do projeto | `.ai/context/project-context.md` |
-| Glossário pedagógico DRF → Laravel | `.ai/context/glossary.md` |
+| Glossário pedagógico DRF → Laravel → Slim 4 | `.ai/context/glossary.md` |
 | Guia e trilha pedagógica | `docs/pedagogia/README.md` |
 | Visão do produto | `docs/product/vision.md` |
 | Requisitos do produto | `docs/product/requirements/` |
@@ -26,6 +26,7 @@ Use este índice para localizar a fonte correta. Leia somente o que for pertinen
 | Workflows | `.ai/workflows/feature-development.md` |
 | Aplicação Python / DRF | `apps/drf-todo/` |
 | Aplicação PHP / Laravel | `apps/laravel-todo/` |
+| Aplicação PHP / Slim 4 | `apps/slim-todo/` |
 | Infraestrutura Docker e manutenção | `infra/` |
 
 Se uma fonte não existir ou estiver desatualizada, registre a lacuna e solicite esclarecimento quando ela afetar a correção da tarefa.

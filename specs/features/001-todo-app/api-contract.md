@@ -1,6 +1,6 @@
 # Contrato Único da API REST — `FEAT-001` (`api-contract.md`)
 
-Este documento define o **contrato HTTP/JSON obrigatório** para `apps/drf-todo` (porta `8000`) e `apps/laravel-todo` (porta `8001`). Ambas as aplicações devem produzir respostas estruturalmente idênticas.
+Este documento define o **contrato HTTP/JSON obrigatório** para `apps/drf-todo` (porta `8100`), `apps/laravel-todo` (porta `8101`) e `apps/slim-todo` (porta `8102`). As três aplicações devem produzir respostas estruturalmente idênticas.
 
 ---
 
@@ -99,7 +99,7 @@ Este documento define o **contrato HTTP/JSON obrigatório** para `apps/drf-todo`
   "framework": "drf"
 }
 ```
-*(Na aplicação Laravel: `"framework": "laravel"`.)*
+*(Na aplicação Laravel: `"framework": "laravel"`; na aplicação Slim 4: `"framework": "slim"`.)*
 
 ---
 
@@ -272,13 +272,13 @@ Query params suportados:
 
 ---
 
-## 5. Mapeamento pedagógico rápido do contrato (DRF vs Laravel)
+## 5. Mapeamento pedagógico rápido do contrato (DRF vs Laravel vs Slim 4)
 
-| Aspecto do contrato | Como implementar no DRF (`apps/drf-todo`) | Como implementar no Laravel (`apps/laravel-todo`) |
-|---|---|---|
-| Rotas sem `/` final | `DefaultRouter(trailing_slash=False)` | Padrão nativo em `routes/api.php` |
-| `Authorization: Bearer` | Subclasse `BearerTokenAuthentication` (`keyword = "Bearer"`) | Laravel Sanctum (`auth:sanctum`) nativo |
-| Sem wrapper `data` | Padrão nativo do `ModelSerializer` | `JsonResource::withoutWrapping()` |
-| Paginação `{items, meta}` | Subclasse `StandardPagination(PageNumberPagination)` | Helper/classe de resposta sobre `LengthAwarePaginator` |
-| Erro `422` `{message, errors}` | `custom_exception_handler` traduzindo `ValidationError` | Padrão nativo do `FormRequest` / `ValidationException` |
-| Anti-IDOR (`404`) | `get_queryset()` filtrado por `self.request.user` | `Policy` com `Response::denyAsNotFound()` + escopo por usuário |
+| Aspecto do contrato | Como implementar no DRF (`apps/drf-todo`) | Como implementar no Laravel (`apps/laravel-todo`) | Como implementar no Slim 4 (`apps/slim-todo`) |
+|---|---|---|---|
+| Rotas sem `/` final | `DefaultRouter(trailing_slash=False)` | Padrão nativo em `routes/api.php` | Padrão nativo em `config/routes.php` |
+| `Authorization: Bearer` | Subclasse `BearerTokenAuthentication` (`keyword = "Bearer"`) | Laravel Sanctum (`auth:sanctum`) nativo | `BearerAuthMiddleware` (PSR-15) + tabela `api_tokens` (SHA-256) |
+| Sem wrapper `data` | Padrão nativo do `ModelSerializer` | `JsonResource::withoutWrapping()` | `JsonResponder` escrevendo array direto no `Body` PSR-7 |
+| Paginação `{items, meta}` | Subclasse `StandardPagination(PageNumberPagination)` | Helper/classe de resposta sobre `LengthAwarePaginator` | `Paginator` explícito com `COUNT(*)` + `LIMIT`/`OFFSET` |
+| Erro `422` `{message, errors}` | `custom_exception_handler` traduzindo `ValidationError` | Padrão nativo do `FormRequest` / `ValidationException` | `ValidationException` tratada no `ErrorMiddleware` / handler JSON |
+| Anti-IDOR (`404`) | `get_queryset()` filtrado por `self.request.user` | `Policy` com `Response::denyAsNotFound()` + escopo por usuário | `WHERE id = :id AND user_id = :user_id` no Repository + resposta `404` |

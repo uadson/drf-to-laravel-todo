@@ -2,29 +2,30 @@
 
 ## Objetivo
 
-Executar a Etapa 3 (`TASK-001` a `TASK-003`): montar infraestrutura Docker/manutenção em `/infra` e realizar o bootstrap de `apps/drf-todo` e `apps/laravel-todo` com `/api/v1/health` em TDD.
+Executar a Etapa 3B (`TASK-003B` / `CHG-001`): incorporar o micro-framework PHP Slim 4 ao monorepo, atualizar SDD/ADR-005/Docker e validar o bootstrap com `/api/v1/health` em TDD ao lado de DRF e Laravel.
 
 ## Alterações realizadas
 
-- Criado `/infra/docker/` (`docker-compose.yml`, `Dockerfile`, `Dockerfile.laravel`, `env-example`, `postgres/init-databases.sh`) e `/infra/maintenance/` (`docker-cleanup.*`, `readme.md`).
-- Inicializado `apps/drf-todo` com `uv`, Django 5.2, DRF 3.18, `CustomUser` e endpoint `/api/v1/health`.
-- Inicializado `apps/laravel-todo` com Laravel 13, Sanctum 4.5, `withoutWrapping()`, `phpunit.xml` apontando para `laravel_todo_test` e endpoint `/api/v1/health`.
-- Atualizados `AGENTS.md`, `README.md`, `docs/engineering/development-setup.md`, `docs/architecture/overview.md`, `docs/pedagogia/README.md`, `tasks.md`, `verification.md` e `.ai/state/`.
+- Criados `CHG-001`, `ADR-005`, `infra/docker/Dockerfile.slim` e todo o bootstrap de `apps/slim-todo/` (PHP-DI, PSR-7, ErrorMiddleware JSON, Phinx, Twig, PHPUnit).
+- Atualizados `spec.md`, `api-contract.md`, `plan.md`, `tasks.md`, `verification.md`, `glossary.md`, `coding-standards.md`, `AGENTS.md`, `README.md`, `docs/pedagogia/README.md` e documentos de arquitetura/setup.
+- Restaurados `vendor/` + `APP_KEY` do Laravel e aplicadas migrações de `drf_todo` e `laravel_todo` após reinicialização do ambiente.
 
 ## Decisões tomadas
 
-- Uso das portas `8100` (DRF), `8101` (Laravel) e `5433` (PostgreSQL) no host e `name: drf-to-laravel-todo` no `docker-compose.yml` para evitar colisão com projetos existentes no host.
+- Slim 4 utiliza PDO puro + Repository Pattern + Phinx para contrastar SQL explícito com Django ORM e Eloquent.
+- Twig (`slim/twig-view`) escolhido como template engine do Slim 4, completando a tríade com Django Templates e Blade.
 
 ## Verificações executadas
 
 - `python3 scripts/validate.py` (`VALIDAÇÃO: OK`)
-- `pytest` (`1 passed`), `ruff check .` (`All checks passed!`), `php artisan test` (`3 passed, 4 assertions`)
-- `curl` em `http://127.0.0.1:8100/api/v1/health` e `http://127.0.0.1:8101/api/v1/health` (ambos HTTP `200`).
+- DRF (`:8100`): `pytest` (`1 passed`), `ruff check .` (`All checks passed!`), `curl` HTTP `200`.
+- Laravel (`:8101`): `php artisan test` (`3 passed, 4 assertions`), `curl` HTTP `200`.
+- Slim 4 (`:8102`): `vendor/bin/phpunit --display-warnings` (`1 test, 3 assertions`), `phinx status` (`development`/`testing` OK), `curl` HTTP `200` (`/health`) e HTTP `404` JSON.
 
 ## Problemas/pendências
 
-- Nenhum erro em aberto; aguardando aprovação do usuário para iniciar a Etapa 4.
+- Aguardando aprovação explícita do usuário para iniciar a Etapa 4 (Camada de Dados nos 3 frameworks).
 
 ## Próxima ação recomendada
 
-Solicitar aprovação do usuário para iniciar a Etapa 4 (`TASK-004` a `TASK-007`).
+Solicitar aprovação do usuário para iniciar a Etapa 4 (`TASK-004` a `TASK-007B`).

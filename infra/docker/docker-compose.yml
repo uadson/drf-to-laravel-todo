@@ -76,6 +76,35 @@ services:
     networks:
       - todo_network
 
+  slim-todo:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.slim
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: drf_laravel_slim
+    env_file:
+      - ./.env
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${SLIM_DB_NAME:-slim_todo}
+      DB_TEST_DATABASE: ${SLIM_TEST_DB_NAME:-slim_todo_test}
+      DB_USERNAME: ${POSTGRES_USER:-todo_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-todo_dev_password}
+    ports:
+      - "${SLIM_PORT:-8102}:8000"
+    volumes:
+      - ../../apps/slim-todo:/var/www/html
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - todo_network
+
 volumes:
   postgres_data:
 
