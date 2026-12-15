@@ -43,18 +43,18 @@ Não leia todo o repositório indiscriminadamente.
 - **Fluxo Git:** trabalhar em branch específica da etapa/funcionalidade, realizar commits coesos, mesclar na `main` e criar tag semântica versionada após validação.
 - **Não declarar concluído sem verificação:** executar `python3 scripts/validate.py` e as suítes de testes aplicáveis antes de encerrar qualquer etapa.
 
-## Estrutura atual do monorepo (Etapa 3B)
+## Estrutura atual do monorepo (Etapa 4)
 
 | Caminho | Responsabilidade | Estado |
 |---|---|---|
-| `.ai/` | Governança, contexto, glossário (`DRF → Laravel → Slim 4`), agentes, skills, workflows, templates e estado | Ativo (Etapa 3B) |
-| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`ADR-001..005`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 3B) |
-| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 3B) |
+| `.ai/` | Governança, contexto, glossário (`DRF → Laravel → Slim 4`), agentes, skills, workflows, templates e estado | Ativo (Etapa 4) |
+| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`ADR-001..005`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 4) |
+| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 4) |
 | `changes/` | Propostas de mudança e histórico (`CHG-001`) | Ativo (Etapa 3B) |
 | `scripts/validate.py` | Validação estrutural dos artefatos SDD | Ativo (Etapa 1+) |
-| `apps/drf-todo/` | Aplicação Django + DRF (`uv`, `CustomUser`, `/api/v1/health`, `pytest` + `ruff`) na porta `8100` | Ativo (Etapa 3) |
-| `apps/laravel-todo/` | Aplicação Laravel 13 + Sanctum (`/api/v1/health`, `PHPUnit`) na porta `8101` | Ativo (Etapa 3) |
-| `apps/slim-todo/` | Aplicação Slim 4 (`PSR-7/11/15`, `PHP-DI`, `PDO`, `Phinx`, `Twig`, `/api/v1/health`, `PHPUnit`) na porta `8102` | Ativo (Etapa 3B) |
+| `apps/drf-todo/` | Aplicação Django + DRF (`CustomUser`, `Category`, `Task`, `QuerySet`s, migrations, `pytest` + `ruff`) na porta `8100` | Ativo (Etapa 4) |
+| `apps/laravel-todo/` | Aplicação Laravel 13 + Sanctum (`Category`, `Task`, Enums, Factories, migrations, `PHPUnit`) na porta `8101` | Ativo (Etapa 4) |
+| `apps/slim-todo/` | Aplicação Slim 4 (`PSR-7/11/15`, `PDO` Repositories, `Phinx` migrations, `Twig`, `PHPUnit`) na porta `8102` | Ativo (Etapa 4) |
 | `infra/docker/` | `docker-compose.yml` (`postgres`, `drf-todo`, `laravel-todo`, `slim-todo`), Dockerfiles, `env-example` e `postgres/init-databases.sh` | Ativo (Etapa 3B) |
 | `infra/maintenance/` | `docker-cleanup.sh`, `docker-cleanup.service`, `docker-cleanup.timer` e `readme.md` | Ativo (Etapa 3) |
 

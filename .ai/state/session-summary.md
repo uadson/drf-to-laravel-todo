@@ -2,30 +2,31 @@
 
 ## Objetivo
 
-Executar a Etapa 3B (`TASK-003B` / `CHG-001`): incorporar o micro-framework PHP Slim 4 ao monorepo, atualizar SDD/ADR-005/Docker e validar o bootstrap com `/api/v1/health` em TDD ao lado de DRF e Laravel.
+Executar a Etapa 4 (`TASK-004` a `TASK-007B`): camada de persistência, migrations e testes TDD nos 3 frameworks (Django ORM, Laravel Eloquent e Slim 4 PDO + Phinx).
 
 ## Alterações realizadas
 
-- Criados `CHG-001`, `ADR-005`, `infra/docker/Dockerfile.slim` e todo o bootstrap de `apps/slim-todo/` (PHP-DI, PSR-7, ErrorMiddleware JSON, Phinx, Twig, PHPUnit).
-- Atualizados `spec.md`, `api-contract.md`, `plan.md`, `tasks.md`, `verification.md`, `glossary.md`, `coding-standards.md`, `AGENTS.md`, `README.md`, `docs/pedagogia/README.md` e documentos de arquitetura/setup.
-- Restaurados `vendor/` + `APP_KEY` do Laravel e aplicadas migrações de `drf_todo` e `laravel_todo` após reinicialização do ambiente.
+- **DRF:** `todos/models.py`, `todos/admin.py`, `todos/migrations/0001_initial.py`, `tests/test_models.py`.
+- **Laravel:** `app/Enums/TaskStatus.php`, `TaskPriority.php`, `app/Models/Category.php`, `Task.php`, `User.php`, migrations de `categories` e `tasks`, factories e `tests/Unit/TaskModelTest.php`.
+- **Slim 4:** `src/Domain/Enums/*`, 4 migrations Phinx (`users`, `api_tokens`, `categories`, `tasks`), 4 repositórios PDO (`PdoUserRepository`, `PdoTokenRepository`, `PdoCategoryRepository`, `PdoTaskRepository`), `tests/DatabaseTestCase.php` e `tests/Unit/TaskRepositoryTest.php`.
+- **SDD/Docs:** atualizados `tasks.md`, `verification.md`, `docs/pedagogia/README.md`, `AGENTS.md`, `.ai/context/project-context.md` e `.ai/state/*`.
 
 ## Decisões tomadas
 
-- Slim 4 utiliza PDO puro + Repository Pattern + Phinx para contrastar SQL explícito com Django ORM e Eloquent.
-- Twig (`slim/twig-view`) escolhido como template engine do Slim 4, completando a tríade com Django Templates e Blade.
+- Padronização de timestamps UTC e regra de ciclo de vida de `completed_at` diretamente na camada de persistência dos 3 frameworks.
+- Índice único funcional case-insensitive `(user_id, LOWER(name))` em `categories` nos 3 bancos PostgreSQL.
 
 ## Verificações executadas
 
-- `python3 scripts/validate.py` (`VALIDAÇÃO: OK`)
-- DRF (`:8100`): `pytest` (`1 passed`), `ruff check .` (`All checks passed!`), `curl` HTTP `200`.
-- Laravel (`:8101`): `php artisan test` (`3 passed, 4 assertions`), `curl` HTTP `200`.
-- Slim 4 (`:8102`): `vendor/bin/phpunit --display-warnings` (`1 test, 3 assertions`), `phinx status` (`development`/`testing` OK), `curl` HTTP `200` (`/health`) e HTTP `404` JSON.
+- `python3 scripts/validate.py` → `VALIDAÇÃO: OK`
+- DRF: `pytest -v` (`6 passed`) + `ruff check .` (`All checks passed!`)
+- Laravel: `php artisan test` (`8 passed, 28 assertions`)
+- Slim 4: `vendor/bin/phpunit --display-warnings` (`7 tests, 39 assertions`)
 
 ## Problemas/pendências
 
-- Aguardando aprovação explícita do usuário para iniciar a Etapa 4 (Camada de Dados nos 3 frameworks).
+- Aguardando aprovação do usuário para iniciar a Etapa 5 (API REST completa nos 3 frameworks).
 
 ## Próxima ação recomendada
 
-Solicitar aprovação do usuário para iniciar a Etapa 4 (`TASK-004` a `TASK-007B`).
+Solicitar aprovação do usuário para iniciar a Etapa 5 (`TASK-008` a `TASK-013`).

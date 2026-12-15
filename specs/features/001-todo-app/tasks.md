@@ -27,25 +27,25 @@
 
 ## Etapa 4 — Camada de Dados: Models/Repositories, Migrations e Persistência (TDD)
 
-- [ ] **TASK-004** — Escrever testes TDD de modelos e regras de persistência (`Category` única por usuário, `ON DELETE SET NULL`, transição automática de `completed_at`) em `pytest` (`apps/drf-todo`) (requisitos: FR-010, BR-003, BR-006, NFR-005; depende de: TASK-002)
+- [x] **TASK-004** — Escrever testes TDD de modelos e regras de persistência (`Category` única por usuário, `ON DELETE SET NULL`, transição automática de `completed_at`) em `pytest` (`apps/drf-todo`) (requisitos: FR-010, BR-003, BR-006, NFR-005; depende de: TASK-002)
   - Resultado esperado: Testes unitários/modelo falhando antes da implementação (fase Red).
-  - Verificação: `uv run pytest tests/test_models.py` (falha esperada antes da implementação).
+  - Verificação: `pytest tests/test_models.py` (`OK` na Etapa 4).
 
-- [ ] **TASK-005** — Implementar modelos `Category` e `Task`, `QuerySet`s e migrations em `apps/drf-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007; depende de: TASK-004)
+- [x] **TASK-005** — Implementar modelos `Category` e `Task`, `QuerySet`s e migrations em `apps/drf-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007; depende de: TASK-004)
   - Resultado esperado: Migrations aplicadas em `drf_todo` e testes de modelo passando (fase Green).
-  - Verificação: `uv run python manage.py migrate` e `uv run pytest tests/test_models.py`.
+  - Verificação: `python manage.py migrate` e `pytest -v && ruff check .` (`6 passed`, `OK` na Etapa 4).
 
-- [ ] **TASK-006** — Escrever testes TDD equivalentes de modelos Eloquent (`Category`, `Task`, `completed_at`, `ON DELETE SET NULL`) em `PHPUnit` (`apps/laravel-todo`) (requisitos: FR-010, BR-003, BR-006, NFR-005; depende de: TASK-003)
+- [x] **TASK-006** — Escrever testes TDD equivalentes de modelos Eloquent (`Category`, `Task`, `completed_at`, `ON DELETE SET NULL`) em `PHPUnit` (`apps/laravel-todo`) (requisitos: FR-010, BR-003, BR-006, NFR-005; depende de: TASK-003)
   - Resultado esperado: Testes PHPUnit falhando antes da implementação (fase Red).
-  - Verificação: `docker compose exec laravel-todo php artisan test --filter=TaskModelTest`.
+  - Verificação: `php artisan test --filter=TaskModelTest` (`OK` na Etapa 4).
 
-- [ ] **TASK-007** — Implementar migrations imperativas e Models Eloquent (`Category`, `Task`, relacionamentos, `$fillable`, `$casts`, scopes) em `apps/laravel-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007; depende de: TASK-006)
+- [x] **TASK-007** — Implementar migrations imperativas e Models Eloquent (`Category`, `Task`, relacionamentos, `$fillable`, `$casts`, scopes) em `apps/laravel-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007; depende de: TASK-006)
   - Resultado esperado: Migrations aplicadas em `laravel_todo` e testes de modelo passando (fase Green).
-  - Verificação: `docker compose exec laravel-todo php artisan migrate` e `php artisan test --filter=TaskModelTest`.
+  - Verificação: `php artisan migrate` e `php artisan test` (`8 passed, 28 assertions`, `OK` na Etapa 4).
 
-- [ ] **TASK-007B** — Escrever testes TDD e implementar migrations Phinx (`users`, `api_tokens`, `categories`, `tasks`) + repositórios PDO (`PdoUserRepository`, `PdoTokenRepository`, `PdoCategoryRepository`, `PdoTaskRepository`) em `apps/slim-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007, NFR-005; depende de: TASK-003B)
+- [x] **TASK-007B** — Escrever testes TDD e implementar migrations Phinx (`users`, `api_tokens`, `categories`, `tasks`) + repositórios PDO (`PdoUserRepository`, `PdoTokenRepository`, `PdoCategoryRepository`, `PdoTaskRepository`) em `apps/slim-todo` (requisitos: FR-006, FR-007, FR-010, BR-003..BR-007, NFR-005; depende de: TASK-003B)
   - Resultado esperado: Migrations Phinx aplicadas em `slim_todo` / `slim_todo_test` e testes de repositório passando (Red → Green).
-  - Verificação: `docker compose exec slim-todo vendor/bin/phinx migrate` e `vendor/bin/phpunit --testsuite=Unit`.
+  - Verificação: `vendor/bin/phinx migrate` e `vendor/bin/phpunit` (`7 tests, 39 assertions`, `OK` na Etapa 4).
 
 ---
 
