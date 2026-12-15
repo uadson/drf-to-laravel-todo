@@ -38,5 +38,9 @@ apps/laravel-todo/storage/*.key
 apps/laravel-todo/storage/logs/*.log
 apps/laravel-todo/.phpunit.result.cache
 
+# PHP / Slim 4 / Phinx / PHPUnit
+apps/slim-todo/.phpunit.result.cache
+apps/slim-todo/var/
+
 # Estado temporário: mantenha versionado para continuidade pedagógica entre sessões.
 # .ai/state/

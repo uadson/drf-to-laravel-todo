@@ -17,10 +17,11 @@ Para cada etapa:
 |---|---|---|
 | **Etapa 1** | Fundação SDD, governança e Glossário DRF → Laravel | **Concluída** |
 | **Etapa 2** | Especificação (`FEAT-001`), contrato JSON único e ADRs | **Concluída** |
-| **Etapa 3** | Docker (`/infra`) e anatomia dos projetos (`manage.py` vs `artisan`, `uv` vs `composer`) | **Concluída** |
-| **Etapa 4** | Persistência com TDD: `Django ORM + makemigrations` vs `Eloquent + migrations imperativas` | Pendente (próxima etapa) |
-| **Etapa 5** | API REST + Auth com TDD: `Serializer/ViewSet/TokenAuth` vs `FormRequest/Resource/Controller/Sanctum` | Pendente |
-| **Etapa 6** | Frontend integrado: `Django Templates` vs `Blade`, ambos com `Alpine.js + Bootstrap 5` | Pendente |
+| **Etapa 3** | Docker (`/infra`) e bootstrap DRF + Laravel (`manage.py` vs `artisan`, `uv` vs `composer`) | **Concluída** |
+| **Etapa 3B** | Incorporação e bootstrap do **Slim 4** (`PSR-7/11/15`, `PHP-DI`, `PDO`, `Phinx`, `Twig`) | **Concluída** |
+| **Etapa 4** | Persistência com TDD: `Django ORM` vs `Eloquent` vs `PDO + Repository + Phinx` | Pendente (próxima etapa) |
+| **Etapa 5** | API REST + Auth com TDD: `DRF` vs `Laravel` vs `Slim 4` | Pendente |
+| **Etapa 6** | Frontend integrado: `Django Templates` vs `Blade` vs `Twig` (`Alpine.js + Bootstrap 5`) | Pendente |
 | **Etapa 7** | Verificação SDD (`verification.md`), revisão comparativa final e entrega | Pendente |
 
 ## O que aprendemos na Etapa 1 (Arquitetura SDD e Mapeamento Mental)
@@ -72,5 +73,18 @@ Ao inicializar `apps/drf-todo` e `apps/laravel-todo` lado a lado e implementar `
 4. **Usuário autenticado (`CustomUser` vs `User` + `HasApiTokens`):**
    - No Django, definimos `AUTH_USER_MODEL = "accounts.CustomUser"` **antes** da primeira migration para autenticar por `email` (equivalente nativo da tabela `users` do Laravel).
    - No Laravel 13, `App\Models\User` já traz login por `email`, usa atributos PHP modernos (`#[Fillable]`, `#[Hidden]`) e ganha tokens de API adicionando o trait `HasApiTokens` do Sanctum.
+
+## O que aprendemos na Etapa 3B (Micro-framework PHP Slim 4 + PSR-7/11/15 vs Full-stack Laravel e DRF)
+
+Ao adicionar `apps/slim-todo` na porta `8102`, passamos a enxergar os **dois lados do ecossistema PHP** em comparação direta com Python:
+
+1. **Django/DRF ↔ Laravel (Full-stack) vs FastAPI/Flask ↔ Slim 4 (Micro-framework):**
+   - Enquanto o Laravel entrega ORM, migrations, validação e Auth prontos por convenção, o Slim 4 entrega apenas o roteador e o pipeline HTTP **PSR-7 / PSR-15**. Todo o resto (container de DI, banco, migrations, templates) é composto explicitamente.
+2. **Injeção de Dependências explícita (PSR-11 com PHP-DI):**
+   - No Laravel, o Service Container resolve dependências quase sem configuração visível; no Slim 4, `config/container.php` declara explicitamente como criar `PDO` (`ConnectionFactory`) e `Twig`.
+3. **Armadilha pedagógica descoberta na prática — `Closure::bind` no Slim 4:**
+   - Ao registrar o manipulador de erros em `config/middleware.php`, uma `static function` falhou no `CallableResolver` do Slim porque o container tenta fazer `Closure::bind` no callable (o que é proibido em closures `static`). Usar uma closure não estática resolveu imediatamente.
+4. **Testes em memória sem servidor HTTP (`$app->handle($request)`):**
+   - Como o Slim implementa PSR-7 (`ServerRequestInterface` → `ResponseInterface`), o `PHPUnit` consegue testar o pipeline inteiro criando uma requisição `ServerRequestFactory` e chamando `$this->app->handle($request)` — análogo ao `TestClient(app)` do FastAPI/Starlette em Python.
 
 Consulte o mapa completo de equivalências em [.ai/context/glossary.md](../../.ai/context/glossary.md).

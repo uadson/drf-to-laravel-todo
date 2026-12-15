@@ -5,44 +5,45 @@
 ## Identificação
 
 - **Nome:** `drf-to-laravel-todo`
-- **Descrição:** Monorepo pedagógico com duas aplicações equivalentes de lista de tarefas (TODO) — uma em Django REST Framework (Python) e outra em Laravel (PHP) — ambas com frontend em Alpine.js + Bootstrap 5.
-- **Estágio:** Etapa 3 — Infraestrutura Docker (`/infra`) e bootstrap das duas apps concluídos
+- **Descrição:** Monorepo pedagógico com três aplicações equivalentes de lista de tarefas (TODO) — em Django REST Framework (Python), Laravel (PHP full-stack) e Slim 4 (PHP micro-framework PSR) — todas com frontend em Alpine.js + Bootstrap 5.
+- **Estágio:** Etapa 3B — Incorporação e bootstrap do Slim 4 (`apps/slim-todo`)
 - **Responsável:** Uadson Feitosa
 
 ## Problema e objetivo
 
-Desenvolvedores experientes em Python e Django REST Framework frequentemente enfrentam atrito ao migrar para PHP/Laravel por desconhecerem como os mesmos conceitos (ORM, migrations, validação, serialização, roteamento, autenticação por token e testes) se organizam no ecossistema PHP. O objetivo é ensinar Laravel por meio de uma tradução prática, passo a passo, implementando o mesmo produto nos dois frameworks.
+Desenvolvedores experientes em Python e Django REST Framework frequentemente enfrentam atrito ao migrar para PHP moderno por desconhecerem como os mesmos conceitos (ORM vs SQL explícito, migrations, validação, serialização, roteamento, middlewares, autenticação por token e testes) se organizam tanto em frameworks *batteries-included* (**Laravel**) quanto em micro-frameworks PSR (**Slim 4**).
 
 ## Usuários e domínio
 
 - **Ator principal:** Usuário autenticado que gerencia suas próprias categorias e tarefas.
-- **Conceitos de domínio:** Usuário (`User`), Token de Acesso (`Token` / `PersonalAccessToken`), Categoria (`Category`), Tarefa (`Task` com título, descrição, status, prioridade, data limite e timestamps).
+- **Conceitos de domínio:** Usuário (`User`), Token de Acesso (`Token` / `PersonalAccessToken` / `api_tokens`), Categoria (`Category`), Tarefa (`Task` com título, descrição, status, prioridade, data limite e timestamps).
 
 ## Arquitetura em uma frase
 
-Monorepo com duas aplicações web/API independentes (`apps/drf-todo` e `apps/laravel-todo`) que compartilham o mesmo contrato REST e a mesma interface Alpine.js + Bootstrap 5 (via Django Templates vs Blade), persistindo em bancos isolados no mesmo serviço PostgreSQL via Docker Compose.
+Monorepo com três aplicações independentes (`apps/drf-todo`, `apps/laravel-todo` e `apps/slim-todo`) cumprindo o mesmo contrato REST e interface Alpine.js + Bootstrap 5 (via Django Templates, Blade e Twig), persistindo em bancos isolados no PostgreSQL 16 via Docker Compose.
 
 ## Stack principal
 
 - **Linguagens:** Python 3.13 (`uv`) e PHP 8.3+ (`Composer` via Docker)
-- **Backend:** Django + Django REST Framework vs Laravel
-- **Autenticação API:** DRF Token Authentication vs Laravel Sanctum
-- **Frontend:** Django Templates vs Blade, ambos com Alpine.js + Bootstrap 5
-- **Banco de dados:** PostgreSQL 16 (bancos isolados `drf_todo` e `laravel_todo`)
+- **Backend:** Django + DRF (`:8100`) vs Laravel 13 (`:8101`) vs Slim 4 + PHP-DI (`:8102`)
+- **Persistência:** Django ORM vs Eloquent ORM vs PDO puro + Repository Pattern + Phinx
+- **Autenticação API:** DRF TokenAuthentication (`Bearer`) vs Laravel Sanctum vs `BearerAuthMiddleware` PSR-15
+- **Frontend:** Django Templates vs Blade vs Twig, todos com Alpine.js + Bootstrap 5
+- **Banco de dados:** PostgreSQL 16 (`drf_todo`, `laravel_todo`, `slim_todo`)
 - **Infraestrutura:** Docker e Docker Compose em `/infra/docker/` e manutenção em `/infra/maintenance/`
-- **Testes:** `pytest` + `pytest-django` (Python) e `PHPUnit` (PHP via Docker)
+- **Testes:** `pytest` + `pytest-django` (Python) e `PHPUnit` (Laravel e Slim via Docker)
 
 ## Restrições relevantes
 
-- **Ambiente local:** `php` e `composer` não estão instalados no host Linux; toda execução PHP/Laravel ocorrerá dentro de containers Docker.
+- **Ambiente local:** `php` e `composer` não estão instalados no host Linux; toda execução PHP/Laravel/Slim ocorrerá dentro de containers Docker.
 - **Ritmo pedagógico:** avançar rigorosamente uma etapa por vez, sempre após aprovação do usuário.
-- **Compatibilidade de contrato:** payloads JSON, status codes, filtros e paginação devem ser equivalentes entre DRF e Laravel.
+- **Compatibilidade de contrato:** payloads JSON, status codes, filtros e paginação devem ser idênticos nos três backends.
 
 ## Estado atual
 
-- **Concluído:** Etapas 1, 2 e 3 (`infra/docker/` e `infra/maintenance/`, `apps/drf-todo` na porta `8100` e `apps/laravel-todo` na porta `8101`, ambos com `/api/v1/health` validado em TDD).
-- **Próxima entrega:** Etapa 4 — Camada de dados (`Category`, `Task`, migrations e queries) com TDD.
+- **Concluído:** Etapas 1, 2, 3 e 3B (em andamento nesta entrega: inclusão do Slim 4 no SDD, Docker e bootstrap com `/api/v1/health` em TDD).
+- **Próxima entrega:** Etapa 4 — Camada de dados (`Category`, `Task`, migrations e queries/repositórios) com TDD nos 3 frameworks.
 
 ## Links internos importantes
 
-Consulte `.ai/context/context-map.md` e `.ai/context/glossary.md`.
+Consulte `.ai/context/context-map.md`, `.ai/context/glossary.md` e `docs/architecture/decisions/ADR-005-inclusao-slim-framework.md`.

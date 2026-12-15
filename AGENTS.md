@@ -2,7 +2,7 @@
 
 ## Propósito do repositório
 
-Este monorepo é um projeto pedagógico de **tradução 1-para-1 do Django REST Framework (Python) para o Laravel (PHP)** por meio de uma aplicação de lista de tarefas (TODO) completa, mantendo **paridade de contrato REST** e interface web com **Alpine.js + Bootstrap 5** (servida via Django Templates no Python e Blade no PHP).
+Este monorepo é um projeto pedagógico de **tradução comparativa do Django REST Framework (Python) para Laravel (PHP full-stack) e Slim 4 (PHP micro-framework PSR)** por meio de uma aplicação de lista de tarefas (TODO) completa, mantendo **paridade de contrato REST** e interface web com **Alpine.js + Bootstrap 5** (servida via Django Templates no Python, Blade no Laravel e Twig no Slim 4).
 
 > **Regra pedagógica obrigatória:** executar **uma etapa por vez**, sempre aguardando aprovação explícita do usuário antes de iniciar a etapa seguinte.
 
@@ -33,28 +33,29 @@ Não leia todo o repositório indiscriminadamente.
 
 - **Idioma padrão:** Português do Brasil (PT-BR) para toda documentação, comentários, docstrings, mensagens de commit e respostas.
 - **Etapas incrementais:** não avançar para a etapa seguinte sem aprovação do usuário.
-- **TDD obrigatório:** escrever e executar testes que falhem (`pytest` para Python/DRF; `PHPUnit` via Docker para PHP/Laravel) antes de implementar o código de produção.
+- **TDD obrigatório:** escrever e executar testes que falhem (`pytest` para Python/DRF; `PHPUnit` via Docker para PHP/Laravel e PHP/Slim 4) antes de implementar o código de produção.
 - **Gerenciamento de dependências e ambiente:**
   - Python/Django: utilizar `uv` (`pyproject.toml` / `uv.lock`), PEP 8, 4 espaços, type hints em todas as assinaturas e docstrings no formato Google Style em PT-BR.
-  - PHP/Laravel: utilizar `composer` e `artisan` via container Docker em `infra/docker/` (PHP/Composer não estão instalados no host), PSR-12, tipagem estrita e PHPDoc em PT-BR.
+  - PHP/Laravel e PHP/Slim 4: utilizar `composer`, `artisan` e `phinx` via containers Docker em `infra/docker/` (PHP/Composer não estão instalados no host), PSR-12, `declare(strict_types=1);`, tipagem estrita e PHPDoc em PT-BR.
   - Infraestrutura: manter Docker, Docker Compose e scripts de manutenção sob `/infra/docker/` e `/infra/maintenance/`.
-- **Paridade de contrato:** ambas as APIs (`apps/drf-todo` e `apps/laravel-todo`) devem responder ao mesmo contrato HTTP/JSON sem forçar anti-padrões de uma linguagem na outra.
+- **Paridade de contrato:** as três APIs (`apps/drf-todo`, `apps/laravel-todo` e `apps/slim-todo`) devem responder ao mesmo contrato HTTP/JSON sem forçar anti-padrões de uma linguagem na outra.
 - **Atualização obrigatória:** atualizar este `AGENTS.md` a cada implantação que não constava anteriormente aqui para manter consistência com o projeto.
 - **Fluxo Git:** trabalhar em branch específica da etapa/funcionalidade, realizar commits coesos, mesclar na `main` e criar tag semântica versionada após validação.
 - **Não declarar concluído sem verificação:** executar `python3 scripts/validate.py` e as suítes de testes aplicáveis antes de encerrar qualquer etapa.
 
-## Estrutura atual do monorepo (Etapa 3)
+## Estrutura atual do monorepo (Etapa 3B)
 
 | Caminho | Responsabilidade | Estado |
 |---|---|---|
-| `.ai/` | Governança, contexto, glossário, agentes, skills, workflows, templates e estado | Ativo (Etapa 1+) |
-| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`ADR-001..004`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 3) |
-| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 3) |
-| `changes/` | Propostas de mudança e arquivo histórico | Preparado |
+| `.ai/` | Governança, contexto, glossário (`DRF → Laravel → Slim 4`), agentes, skills, workflows, templates e estado | Ativo (Etapa 3B) |
+| `docs/` | Visão do produto, arquitetura, stack, setup, segurança, ADRs (`ADR-001..005`) e guia pedagógico (`docs/pedagogia/`) | Ativo (Etapa 3B) |
+| `specs/features/001-todo-app/` | Especificação (`spec.md`), contrato único (`api-contract.md`), plano (`plan.md`), tarefas (`tasks.md`) e verificação (`verification.md`) da `FEAT-001` | Ativo (Etapa 3B) |
+| `changes/` | Propostas de mudança e histórico (`CHG-001`) | Ativo (Etapa 3B) |
 | `scripts/validate.py` | Validação estrutural dos artefatos SDD | Ativo (Etapa 1+) |
 | `apps/drf-todo/` | Aplicação Django + DRF (`uv`, `CustomUser`, `/api/v1/health`, `pytest` + `ruff`) na porta `8100` | Ativo (Etapa 3) |
 | `apps/laravel-todo/` | Aplicação Laravel 13 + Sanctum (`/api/v1/health`, `PHPUnit`) na porta `8101` | Ativo (Etapa 3) |
-| `infra/docker/` | `docker-compose.yml` (`postgres`, `drf-todo`, `laravel-todo`), `Dockerfile`, `Dockerfile.laravel`, `env-example` e `postgres/init-databases.sh` | Ativo (Etapa 3) |
+| `apps/slim-todo/` | Aplicação Slim 4 (`PSR-7/11/15`, `PHP-DI`, `PDO`, `Phinx`, `Twig`, `/api/v1/health`, `PHPUnit`) na porta `8102` | Ativo (Etapa 3B) |
+| `infra/docker/` | `docker-compose.yml` (`postgres`, `drf-todo`, `laravel-todo`, `slim-todo`), Dockerfiles, `env-example` e `postgres/init-databases.sh` | Ativo (Etapa 3B) |
 | `infra/maintenance/` | `docker-cleanup.sh`, `docker-cleanup.service`, `docker-cleanup.timer` e `readme.md` | Ativo (Etapa 3) |
 
 ## Agentes e skills

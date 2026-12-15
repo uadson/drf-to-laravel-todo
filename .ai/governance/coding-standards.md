@@ -34,14 +34,24 @@
   - Rotas da API em `routes/api.php` com `Route::apiResource`.
 - **Testes (TDD):** `PHPUnit` (Feature e Unit tests) executado via `docker compose exec`, escritos antes da implementação.
 
-## 4. Frontend (`Django Templates` / `Blade` + `Alpine.js` + `Bootstrap 5`)
+## 4. PHP / Slim 4 (`apps/slim-todo`)
+
+- **Estilo:** PSR-12 estrito, indentação com **4 espaços**, `declare(strict_types=1);` obrigatório no topo de todos os arquivos PHP.
+- **Padrões PSR:** seguir rigorosamente **PSR-7** (`ServerRequestInterface`, `ResponseInterface`), **PSR-11** (PHP-DI Container) e **PSR-15** (`MiddlewareInterface` / `RequestHandlerInterface`).
+- **Tipagem e documentação:** type hints explícitos em todos os parâmetros e retornos (PHP 8.3+) e blocos PHPDoc em PT-BR.
+- **Persistência e SQL:** utilizar **PDO puro** via **Repository Pattern**; toda consulta com entrada variável deve usar *prepared statements* (`:param` ou `?`) — **proibida** qualquer interpolação de strings em SQL (exceto colunas/direções validadas via whitelist estrita no servidor para `ORDER BY`).
+- **Migrações:** escritas em **Phinx** (`database/migrations/`) com criação explícita de chaves estrangeiras e índices.
+- **Templates:** utilizar **Twig** (`slim/twig-view`) com autoescape ativo e `{% verbatim %}` ao redor de blocos Alpine.js quando necessário.
+- **Testes (TDD):** `PHPUnit` testando repositórios e pipeline PSR-7 (`$app->handle($request)`) contra o banco `slim_todo_test` via container Docker.
+
+## 5. Frontend (`Django Templates` / `Blade` / `Twig` + `Alpine.js` + `Bootstrap 5`)
 
 - **Indentação:** **2 espaços** para HTML, templates Django/Blade, CSS e JavaScript.
 - **Organização:** manter estado e chamadas `fetch()` encapsulados em componentes `Alpine.data(...)` claros, sem lógica de negócio duplicada no HTML.
 - **Paridade:** ambas as interfaces devem consumir exatamente os mesmos endpoints e contratos JSON dos respectivos backends.
 - **Segurança:** evitar `x-html` com conteúdo do usuário; usar `x-text` para prevenir XSS.
 
-## 5. Infraestrutura (`/infra`)
+## 6. Infraestrutura (`/infra`)
 
 - Todos os arquivos de container e manutenção devem seguir estritamente a estrutura:
   - `/infra/docker/` (`docker-compose.yml`, `env-example`, `Dockerfile`s);

@@ -15,3 +15,8 @@ DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,drf-todo
 LARAVEL_PORT=8101
 LARAVEL_DB_NAME=laravel_todo
 LARAVEL_TEST_DB_NAME=laravel_todo_test
+
+# Aplicação PHP / Slim 4
+SLIM_PORT=8102
+SLIM_DB_NAME=slim_todo
+SLIM_TEST_DB_NAME=slim_todo_test
