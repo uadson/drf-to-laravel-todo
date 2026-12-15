@@ -6,7 +6,7 @@
 
 - **Nome:** `drf-to-laravel-todo`
 - **Descrição:** Monorepo pedagógico com três aplicações equivalentes de lista de tarefas (TODO) — em Django REST Framework (Python), Laravel (PHP full-stack) e Slim 4 (PHP micro-framework PSR) — todas com frontend em Alpine.js + Bootstrap 5.
-- **Estágio:** Etapa 3B — Incorporação e bootstrap do Slim 4 (`apps/slim-todo`)
+- **Estágio:** Etapa 4 — Camada de Dados (`Category`, `Task`, migrations e repositórios) concluída em TDD nos 3 frameworks
 - **Responsável:** Uadson Feitosa
 
 ## Problema e objetivo
@@ -41,8 +41,8 @@ Monorepo com três aplicações independentes (`apps/drf-todo`, `apps/laravel-to
 
 ## Estado atual
 
-- **Concluído:** Etapas 1, 2, 3 e 3B (em andamento nesta entrega: inclusão do Slim 4 no SDD, Docker e bootstrap com `/api/v1/health` em TDD).
-- **Próxima entrega:** Etapa 4 — Camada de dados (`Category`, `Task`, migrations e queries/repositórios) com TDD nos 3 frameworks.
+- **Concluído:** Etapas 1, 2, 3, 3B e 4 (infraestrutura completa + camada de dados validada em TDD nos 3 frameworks: DRF, Laravel e Slim 4).
+- **Próxima entrega:** Etapa 5 — API REST (`Auth Bearer`, CRUD de categorias e tarefas, filtros, busca, ordenação e paginação) com TDD nos 3 frameworks.
 
 ## Links internos importantes
 

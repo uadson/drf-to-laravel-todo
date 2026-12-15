@@ -19,8 +19,8 @@ Para cada etapa:
 | **Etapa 2** | Especificação (`FEAT-001`), contrato JSON único e ADRs | **Concluída** |
 | **Etapa 3** | Docker (`/infra`) e bootstrap DRF + Laravel (`manage.py` vs `artisan`, `uv` vs `composer`) | **Concluída** |
 | **Etapa 3B** | Incorporação e bootstrap do **Slim 4** (`PSR-7/11/15`, `PHP-DI`, `PDO`, `Phinx`, `Twig`) | **Concluída** |
-| **Etapa 4** | Persistência com TDD: `Django ORM` vs `Eloquent` vs `PDO + Repository + Phinx` | Pendente (próxima etapa) |
-| **Etapa 5** | API REST + Auth com TDD: `DRF` vs `Laravel` vs `Slim 4` | Pendente |
+| **Etapa 4** | Persistência com TDD: `Django ORM` vs `Eloquent` vs `PDO + Repository + Phinx` | **Concluída** |
+| **Etapa 5** | API REST + Auth com TDD: `DRF` vs `Laravel` vs `Slim 4` | Pendente (próxima etapa) |
 | **Etapa 6** | Frontend integrado: `Django Templates` vs `Blade` vs `Twig` (`Alpine.js + Bootstrap 5`) | Pendente |
 | **Etapa 7** | Verificação SDD (`verification.md`), revisão comparativa final e entrega | Pendente |
 
@@ -86,5 +86,27 @@ Ao adicionar `apps/slim-todo` na porta `8102`, passamos a enxergar os **dois lad
    - Ao registrar o manipulador de erros em `config/middleware.php`, uma `static function` falhou no `CallableResolver` do Slim porque o container tenta fazer `Closure::bind` no callable (o que é proibido em closures `static`). Usar uma closure não estática resolveu imediatamente.
 4. **Testes em memória sem servidor HTTP (`$app->handle($request)`):**
    - Como o Slim implementa PSR-7 (`ServerRequestInterface` → `ResponseInterface`), o `PHPUnit` consegue testar o pipeline inteiro criando uma requisição `ServerRequestFactory` e chamando `$this->app->handle($request)` — análogo ao `TestClient(app)` do FastAPI/Starlette em Python.
+
+## O que aprendemos na Etapa 4 (Persistência comparada: Django ORM vs Eloquent vs PDO + Repository + Phinx)
+
+Ao modelar `Category` e `Task` nos três bancos PostgreSQL isolados com TDD, comparamos quatro aspectos centrais da camada de dados:
+
+1. **Migrations declarativas vs imperativas:**
+   - *Django:* você altera `todos/models.py` e `manage.py makemigrations` infere o arquivo `0001_initial.py` comparando o estado atual do modelo.
+   - *Laravel & Slim 4 (Phinx):* o schema nasce explicitamente nas migrations (`Schema::create` no Laravel; `$this->table(...)->create()` no Phinx), enquanto `Model` (Eloquent) ou `Pdo*Repository` (Slim) espelham e manipulam essas tabelas.
+2. **Índice único funcional case-insensitive no PostgreSQL:**
+   - Para impedir que o mesmo usuário cadastre `"Trabalho"` e `"trabalho"`, usamos índice funcional sobre `(user_id, LOWER(name))`:
+     - *DRF:* `models.UniqueConstraint(Lower("name"), "user", name="uq_categories_user_lower_name")` dentro de `Meta.constraints`.
+     - *Laravel & Phinx:* DDL explícito via `DB::statement('CREATE UNIQUE INDEX ...')` / `$this->execute('CREATE UNIQUE INDEX ...')`.
+3. **Ciclo de vida de `completed_at` (`FR-010`):**
+   - *DRF:* sobrescrevendo `Task.save()` (`timezone.now()`).
+   - *Laravel:* registrando `static::saving(...)` em `Task::booted()` (`now()->utc()`).
+   - *Slim 4:* lógica explícita em `PdoTaskRepository::create()` e `updateForUser()`.
+   Em todas as três abordagens, a regra de negócio fica protegida na camada de persistência, independentemente de qual controller/view altere o status.
+4. **Ordenação semântica de prioridade e prevenção de N+1:**
+   - Ordenar alfabeticamente `"high"`, `"low"`, `"medium"` produz ordem errada; por isso mapeamos `low=1, medium=2, high=3`:
+     - *DRF:* `Case(When(...))` + `select_related("category")` e `annotate(tasks_count=Count("tasks"))`.
+     - *Laravel:* `orderByRaw("CASE priority ... END")` + `with("category")` e `withCount("tasks")`.
+     - *Slim 4 (PDO):* `CASE t.priority ... END` e `LEFT JOIN` + `COUNT(t.id)` diretamente no SQL parametrizado.
 
 Consulte o mapa completo de equivalências em [.ai/context/glossary.md](../../.ai/context/glossary.md).
